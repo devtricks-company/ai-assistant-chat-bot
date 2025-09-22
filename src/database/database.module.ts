@@ -6,11 +6,11 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 @Module({
   imports: [
     MongooseModule.forRootAsync({
-      imports: [ConfigModule],
-      useFactory: async (ConfigService: ConfigService) => ({
-        uri: ConfigService.get<string>('MONGODB_URI'),
-      }),
       inject: [ConfigService],
+      imports: [ConfigModule],
+      useFactory: async (configService: ConfigService) => ({
+        uri: configService.get<string>(`database.uri`),
+      }),
     }),
   ],
   controllers: [DatabaseController],
